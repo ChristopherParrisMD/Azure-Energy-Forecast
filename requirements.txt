@@ -1,0 +1,15 @@
+azureml-sdk
+pandas
+numpy
+matplotlib
+scikit-learn
+torch
+great_expectations
+pytest
+flake8
+black
+bandit
+requests
+fastapi
+uvicorn
+evidently
