@@ -1,0 +1,22 @@
+name: Test Azure Login
+
+# This allows you to trigger it manually from GitHub Actions UI
+on: workflow_dispatch
+
+jobs:
+  login-test:
+    runs-on: ubuntu-latest
+    steps:
+      # Step 1: Check out your repo (not strictly needed here but standard practice)
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      # Step 2: Log in to Azure using the service principal secret
+      - name: Azure Login
+        uses: azure/login@v1
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      # Step 3: Run a simple Azure CLI command to list your resource groups
+      - name: List Resource Groups
+        run: az group list --output table
